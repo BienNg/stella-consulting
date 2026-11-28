@@ -190,14 +190,15 @@ button { font: inherit; }
 /* ---------- Cards / panels ---------- */
 .panel-cream { background: var(--cream); border: 1px solid var(--cream-line); border-radius: var(--radius-xl); padding: clamp(20px, 4vw, 48px); }
 .panel-ink { background: var(--ink); color: var(--on-ink); border-radius: var(--radius-xl); padding: clamp(24px, 5vw, 64px); position: relative; overflow: hidden; }
-.star-badge { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; }
+.star-badge { z-index: 2; position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; }
 .split { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 56px; } .split--media-first > :first-child { order: 0; } }
 
 /* ---------- Video ---------- */
 .video-slot { margin-top: 32px; aspect-ratio: 16 / 9; border-radius: var(--radius-xl); background: var(--ink); position: relative; display: grid; place-items: center; overflow: hidden; }
-.video-slot__play { width: 76px; height: 76px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; }
-.video-slot .open { position: absolute; left: 16px; bottom: 16px; right: 16px; width: fit-content; }
+.video-slot__poster { object-fit: cover; }
+.video-slot__play { position: relative; z-index: 1; width: 76px; height: 76px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; }
+.video-slot .open { z-index: 1; position: absolute; left: 16px; bottom: 16px; right: 16px; width: fit-content; }
 
 /* ---------- Problems ---------- */
 .problems { display: grid; gap: 14px; margin-top: 32px; }
@@ -227,6 +228,8 @@ button { font: inherit; }
 .photo-slot__label { font-size: 14px; font-weight: 600; }
 .photo-slot .open { margin-top: 10px; }
 .media-img { width: 100%; height: auto; border-radius: var(--radius-lg); object-fit: cover; }
+.stand-in { position: relative; }
+.stand-in__badge { position: absolute; left: 12px; bottom: 12px; right: 12px; display: flex; }
 
 /* ---------- Constellation (show-stopper) ---------- */
 .constellation { background: var(--ink); color: var(--on-ink); position: relative; }

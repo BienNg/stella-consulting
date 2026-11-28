@@ -2,6 +2,8 @@
 
 **Status (28 Nov 2026):** all 4 generated with GPT Image 2.6 (high quality, 2k) for 8 credits in total, saved in `public/media/` and wired in. `ink-texture` was compressed to JPEG because it loads as a CSS background.
 
+**Round 2 (28 Nov 2026):** 6 more for 12 credits (20 of 40 used in total): abstract stand-ins for the five real-photo spots (`solution-art`, `system-owner-art`, `value-art`, `team-art`, `closing-art`) and a cover for the co-founder video (`video-poster`). Each photo stand-in keeps its [OPEN] badge on the page. When a real photo arrives, set its `src` in `src/content/assets.ts` and delete `open`.
+
 Abstract visuals only. No people, faces or hands, no offices, classrooms or schools, no logos, no text.
 Budget: up to 40 credits. Suggested model: **GPT Image 2.6** (Higgsfield's default image model, `gpt_image_2_6`), quality *medium*, resolution *2k*.
 Brand colours: ink navy `#0E1E30`, star gold `#F2B04B`, cream `#FBF4E8`.

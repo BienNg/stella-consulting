@@ -22,7 +22,7 @@ export function MediaSlot({
   const a: AssetSlot = getAsset(slot);
 
   if (a.src && a.kind !== "video") {
-    return (
+    const img = (
       <Image
         className="media-img"
         src={a.src}
@@ -34,6 +34,18 @@ export function MediaSlot({
         style={{ aspectRatio: aspect }}
       />
     );
+    // A photo slot showing an abstract stand-in keeps its [OPEN] badge visible.
+    if (a.kind === "photo" && a.open) {
+      return (
+        <div className="stand-in">
+          {img}
+          <span className="stand-in__badge">
+            <Open>{a.open === "photo" ? "real photo to replace this illustration" : a.open}</Open>
+          </span>
+        </div>
+      );
+    }
+    return img;
   }
 
   if (a.kind === "art") return <>{fallback}</>;

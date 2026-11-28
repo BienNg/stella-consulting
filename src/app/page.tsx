@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   about,
@@ -20,7 +21,7 @@ import {
   video,
   whoFor,
 } from "@/content/site";
-import { inkPanelStyle } from "@/content/assets";
+import { getAsset, inkPanelStyle } from "@/content/assets";
 import { Constellation } from "@/components/Constellation";
 import { CookieBanner } from "@/components/CookieBanner";
 import { HeroArt, NoTemplateArt } from "@/components/HeroArt";
@@ -114,6 +115,9 @@ export default function Home() {
               <Marked text={video.title} word="lựa chọn nổi bật" />
             </h2>
             <div className="video-slot" data-reveal role="img" aria-label="Chỗ dành cho video của nhà đồng sáng lập">
+              {getAsset("cofounderVideo").poster && (
+                <Image className="video-slot__poster" src={getAsset("cofounderVideo").poster!} alt="" fill sizes="(min-width: 1180px) 1180px, 100vw" />
+              )}
               <div className="video-slot__play">
                 <Play />
               </div>
