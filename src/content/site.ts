@@ -15,8 +15,9 @@ export const header = {
 };
 
 export const hero = {
-  title: "Chúng tôi gỡ những gì đang làm chậm công việc của bạn.",
-  sub: "Tư vấn kinh doanh 1:1 cho coach và giáo viên — khách mới đều đặn, có kế hoạch.",
+  title: "Khách hàng mới có kế hoạch cho coach, trainer, tư vấn viên và nhà cung cấp dịch vụ",
+  sub: "Xây dựng nguồn khách có kế hoạch và lộ trình tạo niềm tin, để lịch của bạn đầy những yêu cầu đã sẵn sàng",
+  supporting: "Tư vấn 1:1, thiết kế riêng theo thị trường, dịch vụ và hoàn cảnh của bạn",
   cta: CTA,
   pilot: "Stella đang trong giai đoạn thí điểm và tìm những khách hàng đầu tiên.",
   floatStat: { value: "50+", label: "Học viên mới / tháng" },

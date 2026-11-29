@@ -68,6 +68,9 @@ export default function Home() {
               <p className="lead hero__sub" data-hero>
                 {hero.sub}
               </p>
+              <p className="lead hero__supporting" data-hero>
+                {hero.supporting}
+              </p>
               <div className="cta-row" data-hero>
                 <Cta label={hero.cta} />
               </div>
