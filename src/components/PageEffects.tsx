@@ -6,48 +6,68 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** Light, page-wide motion: fade-up reveals, hero entrance, stat count-ups, timeline road draw. */
+/** Page motion: hero entrance, floating cards, scroll reveals, progress bars. */
 export function PageEffects() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       document.documentElement.classList.add("js-anim");
 
-      // Hero entrance
-      gsap.from(".hero [data-hero]", { y: 24, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 });
-      gsap.from(".hero__art", { scale: 0.92, opacity: 0, duration: 1.1, ease: "power3.out", delay: 0.15 });
-
-      // Fade-up reveals
-      ScrollTrigger.batch("[data-reveal]", {
-        start: "top 88%",
-        once: true,
-        onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out", stagger: 0.08, overwrite: true }),
+      gsap.from(".hero [data-hero]", {
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        ease: "power3.out",
+        stagger: 0.09,
       });
 
-      // Count-ups
-      gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
-        const target = Number(el.dataset.count);
-        const obj = { v: 0 };
-        gsap.to(obj, {
-          v: target,
-          duration: 1.6,
-          ease: "power2.out",
-          scrollTrigger: { trigger: el, start: "top 85%", once: true },
-          onUpdate: () => {
-            el.textContent = Math.round(obj.v).toLocaleString("vi-VN");
-          },
+      gsap.to(".hero .float-card", {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.9,
+        ease: "power3.out",
+        stagger: 0.12,
+        delay: 0.35,
+      });
+
+      const reveal = (els: Element | Element[]) => {
+        gsap.to(els, {
+          opacity: 1,
+          y: 0,
+          duration: 0.75,
+          ease: "power3.out",
+          stagger: 0.08,
+          overwrite: true,
+        });
+      };
+
+      ScrollTrigger.batch("[data-reveal]", {
+        start: "top 92%",
+        once: true,
+        onEnter: reveal,
+        onEnterBack: reveal,
+      });
+
+      // Ensure anything already in (or near) view is visible after layout.
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
+            gsap.set(el, { opacity: 1, y: 0 });
+          }
         });
       });
 
-      // Timeline road draws itself
-      const road = document.querySelector<SVGPathElement>(".timeline__road path.road-line");
-      if (road) {
-        gsap.fromTo(
-          road,
-          { strokeDashoffset: 1 },
-          { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: ".timeline", start: "top 80%", end: "bottom 60%", scrub: 0.6 } },
-        );
-      }
+      document.querySelectorAll<HTMLElement>("[data-progress]").forEach((el) => {
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top 85%",
+          once: true,
+          onEnter: () => el.classList.add("is-on"),
+        });
+      });
 
       return () => document.documentElement.classList.remove("js-anim");
     });

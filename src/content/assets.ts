@@ -1,92 +1,131 @@
 import type React from "react";
 
-// One place for every image/video slot on the page.
-// - kind "photo" / "video": must be REAL Stella material. Until then, a labelled placeholder renders,
-//   or an abstract Higgsfield stand-in with its [OPEN] badge kept on top (`src` set, `open` still set).
-//   When the real photo arrives: replace `src` and delete `open`.
-// - kind "art": abstract illustration. Until a Higgsfield file is added, a code-drawn SVG renders.
-// To swap in a file: put it in /public/media and set `src` (and width/height for images).
+// Media slots for the Meridian-restyled Stella landing.
+// Photos/art are Higgsfield-generated stand-ins until real Stella assets replace them.
 
 export type AssetSlot = {
   kind: "photo" | "video" | "art";
-  label: string; // what belongs here (shown on the placeholder)
-  open?: string; // the worksheet's [OPEN] note, if any
+  label: string;
+  open?: string;
   src?: string;
   width?: number;
   height?: number;
   alt?: string;
-  poster?: string; // video slots: abstract cover image shown until the real video exists
+  poster?: string;
 };
 
 export const assets = {
-  heroArt: {
+  heroPhoto: {
+    kind: "photo",
+    label: "Ảnh tư vấn 1:1",
+    open: "real Stella consulting photo",
+    src: "/media/hero-consult.webp",
+    width: 1200,
+    height: 1600,
+    alt: "Hai chuyên gia tư vấn đang trao đổi 1:1 trong văn phòng",
+  },
+  heroBg: {
     kind: "art",
-    label: "Hình minh họa trừu tượng: chòm sao",
-    src: "/media/hero-art.webp", // Higgsfield, GPT Image 2.6
-    width: 2048,
-    height: 2048,
-    alt: "Hình minh họa trừu tượng: một ngôi sao vàng và những điểm sáng nối thành con đường đi lên",
+    label: "Nền hero nâu",
+    src: "/media/bg-brown.webp",
+    width: 1600,
+    height: 900,
+    alt: "",
   },
-  cofounderVideo: {
-    kind: "video",
-    label: "Video của nhà đồng sáng lập",
-    open: "video of the co-founder",
-    poster: "/media/video-poster.webp", // abstract cover (Higgsfield)
-  },
-  solutionPhoto: {
+  strategyPhoto: {
     kind: "photo",
-    label: "Ảnh thật",
-    open: "photo",
-    src: "/media/solution-art.webp", // abstract stand-in (Higgsfield), not a real photo
-    width: 2336,
-    height: 1744,
-    alt: "Hình minh họa trừu tượng: những điểm rời rạc đi vào một dòng chảy có trật tự",
+    label: "Ảnh coach thuyết trình",
+    open: "real photo",
+    src: "/media/strategy-speaker.webp",
+    width: 900,
+    height: 1200,
+    alt: "Coach đang thuyết trình trong không gian làm việc hiện đại",
   },
-  noTemplateArt: {
+  opsPhoto: {
+    kind: "photo",
+    label: "Ảnh họp nhóm",
+    open: "real photo",
+    src: "/media/ops-meeting.webp",
+    width: 1200,
+    height: 900,
+    alt: "Nhóm đang họp và rà soát kế hoạch tăng trưởng",
+  },
+  opsBg: {
     kind: "art",
-    label: "Hình minh họa trừu tượng",
-    src: "/media/no-template-art.webp", // Higgsfield, GPT Image 2.6
-    width: 2336,
-    height: 1744,
-    alt: "Hình minh họa trừu tượng: một ô riêng biệt nổi bật giữa nhiều ô giống nhau",
+    label: "Nền lavender",
+    src: "/media/bg-lavender.webp",
+    width: 1600,
+    height: 900,
+    alt: "",
   },
-  constellationSky: { kind: "art", label: "Nền bầu trời trừu tượng (phần 5 bước)", src: "/media/constellation-sky.webp" },
-  inkTexture: { kind: "art", label: "Nền tối trừu tượng cho các thẻ màu xanh đậm", src: "/media/ink-texture.jpg" },
-  systemOwnerPhoto: {
+  processPhoto: {
     kind: "photo",
-    label: "Ảnh thật",
-    open: "photo",
-    src: "/media/system-owner-art.webp", // abstract stand-in (Higgsfield), not a real photo
-    width: 2336,
-    height: 1744,
-    alt: "Hình minh họa trừu tượng: một ngôi sao kết nối với mạng lưới tự vận hành",
+    label: "Ảnh ăn mừng kết quả",
+    open: "real photo",
+    src: "/media/process-celebrate.webp",
+    width: 1200,
+    height: 900,
+    alt: "Hai đồng nghiệp ăn mừng sau buổi làm việc",
   },
-  valuePhoto: {
+  team1: {
     kind: "photo",
-    label: "Ảnh thật",
-    open: "photo",
-    src: "/media/value-art.webp", // abstract stand-in (Higgsfield), not a real photo
-    width: 2336,
-    height: 1744,
-    alt: "Hình minh họa trừu tượng: các bậc thang đi lên tới một ngôi sao",
+    label: "Ảnh thành viên",
+    open: "real name and photo",
+    src: "/media/team-1.webp",
+    width: 800,
+    height: 1067,
+    alt: "Chân dung thành viên đội ngũ Stella",
   },
-  teamPhoto: {
+  team2: {
     kind: "photo",
-    label: "Ảnh đội ngũ",
-    open: "real names, roles and team photos",
-    src: "/media/team-art.webp", // abstract stand-in (Higgsfield), not a real photo
-    width: 2336,
-    height: 1744,
-    alt: "Hình minh họa trừu tượng: hai chòm sao gặp nhau ở một ngôi sao chung",
+    label: "Ảnh thành viên",
+    open: "real name and photo",
+    src: "/media/team-2.webp",
+    width: 800,
+    height: 1067,
+    alt: "Chân dung thành viên đội ngũ Stella",
   },
-  closingPhoto: {
+  team3: {
     kind: "photo",
-    label: "Ảnh thật",
-    open: "photo",
-    src: "/media/closing-art.webp", // abstract stand-in (Higgsfield), not a real photo
-    width: 2336,
-    height: 1744,
-    alt: "Hình minh họa trừu tượng: con đường từ đường chân trời lên một ngôi sao",
+    label: "Ảnh thành viên",
+    open: "real name and photo",
+    src: "/media/team-3.webp",
+    width: 800,
+    height: 1067,
+    alt: "Chân dung thành viên đội ngũ Stella",
+  },
+  team4: {
+    kind: "photo",
+    label: "Ảnh thành viên",
+    open: "real name and photo",
+    src: "/media/team-4.webp",
+    width: 800,
+    height: 1067,
+    alt: "Chân dung thành viên đội ngũ Stella",
+  },
+  brandMark: {
+    kind: "art",
+    label: "Logo mark Stella",
+    src: "/media/brand-mark.webp",
+    width: 512,
+    height: 512,
+    alt: "Biểu tượng Stella dạng hoa cam",
+  },
+  uiStat: {
+    kind: "art",
+    label: "Thẻ thống kê",
+    src: "/media/ui-stat.webp",
+    width: 640,
+    height: 640,
+    alt: "",
+  },
+  uiChart: {
+    kind: "art",
+    label: "Thẻ biểu đồ",
+    src: "/media/ui-chart.webp",
+    width: 800,
+    height: 600,
+    alt: "",
   },
 } satisfies Record<string, AssetSlot>;
 
@@ -94,13 +133,6 @@ export type AssetKey = keyof typeof assets;
 
 export const getAsset = (k: AssetKey): AssetSlot => assets[k];
 
-/** Background style for dark panels when an ink texture file is set; undefined keeps the flat colour. */
 export function inkPanelStyle(): React.CSSProperties | undefined {
-  const src = getAsset("inkTexture").src;
-  if (!src) return undefined;
-  return {
-    backgroundImage: `linear-gradient(rgba(14,30,48,0.55), rgba(14,30,48,0.55)), url(${src})`,
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-  };
+  return undefined;
 }
