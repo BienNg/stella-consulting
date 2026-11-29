@@ -16,7 +16,6 @@ import {
   whoFor,
 } from "@/content/site";
 import { getAsset } from "@/content/assets";
-import { CookieBanner } from "@/components/CookieBanner";
 import { PageEffects } from "@/components/PageEffects";
 import { Cta, Logo, Open } from "@/components/ui";
 import { Plus } from "@/components/Icons";
@@ -455,7 +454,6 @@ export default function Home() {
         </div>
       </footer>
 
-      <CookieBanner />
     </>
   );
 }

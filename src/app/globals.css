@@ -615,26 +615,7 @@ button { font: inherit; }
 .stand-in { position: relative; }
 .stand-in__badge { position: absolute; left: 12px; bottom: 12px; right: 12px; display: flex; z-index: 2; }
 
-/* ---------- Cookie / form (kept functional) ---------- */
-.cookie {
-  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 80;
-  background: var(--white); border: 1px solid #e3e7ec; border-radius: var(--radius-lg);
-  box-shadow: 0 20px 50px -20px rgba(14,30,48,0.45); padding: 18px;
-  max-width: 760px; margin-inline: auto;
-}
-.cookie h2 { font-size: 17px; }
-.cookie__cats { display: grid; gap: 8px; margin: 12px 0; }
-.cookie__cats label { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-.cookie__cats input { width: 18px; height: 18px; accent-color: var(--brown); }
-.cookie__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.cookie__btns button {
-  flex: 1 1 auto; min-height: 44px; border-radius: 999px;
-  border: 1.5px solid var(--brown); background: var(--white); color: var(--brown);
-  font-weight: 600; padding: 8px 14px; cursor: pointer;
-}
-.cookie__btns button.is-primary { background: var(--orange); color: var(--white); border-color: var(--orange); }
-.cookie .open { margin-top: 10px; }
-
+/* ---------- Form page ---------- */
 .form-page { background: var(--mist); min-height: 100svh; }
 .form-wrap { max-width: 720px; margin-inline: auto; padding: clamp(32px, 6vw, 72px) var(--gutter) 80px; }
 .form-card {

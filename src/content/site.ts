@@ -151,17 +151,6 @@ export const footer = {
   social: ["LinkedIn", "YouTube", "X", "Instagram"],
 };
 
-export const cookie = {
-  title: "Quản lý sự đồng ý",
-  categories: [
-    { id: "necessary", label: "Cần thiết (luôn bật)", locked: true },
-    { id: "preferences", label: "Tùy chọn" },
-    { id: "statistics", label: "Thống kê" },
-    { id: "marketing", label: "Tiếp thị" },
-  ],
-  buttons: { accept: "Chấp nhận", reject: "Từ chối", settings: "Xem cài đặt", save: "Lưu cài đặt" },
-  open: "lawyer to check; load tracking only as the lawyer advises",
-};
 
 export const form = {
   title: "Đặt lịch tư vấn miễn phí",
