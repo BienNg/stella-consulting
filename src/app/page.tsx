@@ -1,338 +1,357 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  about,
   clientGets,
-  clientPath,
   closing,
-  comparison,
   faq,
   footer,
   header,
   hero,
-  noTemplate,
-  pain,
+  operations,
   problems,
-  resultAreas,
-  solution,
-  systemOwner,
-  timeline,
-  value,
-  video,
+  process,
+  strategy,
+  team,
+  testimonials,
   whoFor,
 } from "@/content/site";
-import { getAsset, inkPanelStyle } from "@/content/assets";
-import { Constellation } from "@/components/Constellation";
+import { getAsset } from "@/content/assets";
 import { CookieBanner } from "@/components/CookieBanner";
-import { HeroArt, NoTemplateArt } from "@/components/HeroArt";
-import { MediaSlot } from "@/components/MediaSlot";
 import { PageEffects } from "@/components/PageEffects";
-import { Cta, CtaRow, Logo, Marked, Open } from "@/components/ui";
-import {
-  Calendar,
-  Chat,
-  Check,
-  Cross,
-  Diamond,
-  Facebook,
-  Funnel,
-  Gears,
-  Handshake,
-  Magnet,
-  Play,
-  Plus,
-  Scale,
-  Script,
-  Search,
-  StarMark,
-  Target,
-  Users,
-  Wave,
-} from "@/components/Icons";
-
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+import { Cta, Logo, Open } from "@/components/ui";
+import { Plus } from "@/components/Icons";
 
 export default function Home() {
+  const heroPhoto = getAsset("heroPhoto");
+  const heroBg = getAsset("heroBg");
+  const strategyPhoto = getAsset("strategyPhoto");
+  const opsPhoto = getAsset("opsPhoto");
+  const opsBg = getAsset("opsBg");
+  const processPhoto = getAsset("processPhoto");
+  const brandMark = getAsset("brandMark");
+  const teamPhotos = [getAsset("team1"), getAsset("team2"), getAsset("team3"), getAsset("team4")];
+
   return (
     <>
       <PageEffects />
 
-      {/* 1. Header — client links hidden at launch */}
       <header className="header">
         <div className="container header__inner">
           <Logo />
           <nav className="header__nav" aria-label="Chính">
-            {header.nav.map((n) => (
-              <Link key={n.label} href={n.href} className="header__link">
-                {n.label}
-              </Link>
-            ))}
-            <Cta small />
+            {header.nav.map((n) =>
+              n.href.startsWith("/") ? (
+                <Cta key={n.label} small label={n.label} />
+              ) : (
+                <Link key={n.label} href={n.href} className="header__link">
+                  {n.label}
+                </Link>
+              ),
+            )}
           </nav>
         </div>
       </header>
 
       <main>
-        {/* 2. Hero — key-figure row and client logo strip hidden at launch */}
+        {/* Hero — brown block, brand-first, floating cards */}
         <section className="hero">
+          {heroBg.src && (
+            <Image className="hero__bg" src={heroBg.src} alt="" fill sizes="100vw" priority />
+          )}
           <div className="container hero__grid">
             <div>
-              <span className="eyebrow" data-hero>
-                {hero.eyebrow}
-              </span>
+              <div className="hero__brand" data-hero>
+                Stella
+              </div>
               <h1 className="h1 hero__title" data-hero>
                 {hero.title}
               </h1>
               <p className="lead hero__sub" data-hero>
                 {hero.sub}
               </p>
-              <ul className="hero__list" data-hero>
-                {hero.bullets.map((b) => (
-                  <li key={b.text}>
-                    <span>
-                      {b.text} {b.open && <Open>{b.open}</Open>}
-                    </span>
-                  </li>
-                ))}
-              </ul>
               <div className="cta-row" data-hero>
-                <Cta />
+                <Cta label={hero.cta} />
               </div>
               <p className="hero__pilot" data-hero>
                 {hero.pilot}
               </p>
             </div>
-            <div className="hero__art">
-              <MediaSlot slot="heroArt" aspect="1 / 1" priority fallback={<HeroArt />} />
-            </div>
-          </div>
-        </section>
 
-        {/* 3. Video */}
-        <section className="section--tight">
-          <div className="container center">
-            <h2 className="h2" data-reveal style={{ maxWidth: 900, marginInline: "auto" }}>
-              <Marked text={video.title} word="lựa chọn nổi bật" />
-            </h2>
-            <div className="video-slot" data-reveal role="img" aria-label="Chỗ dành cho video của nhà đồng sáng lập">
-              {getAsset("cofounderVideo").poster && (
-                <Image className="video-slot__poster" src={getAsset("cofounderVideo").poster!} alt="" fill sizes="(min-width: 1180px) 1180px, 100vw" />
-              )}
-              <div className="video-slot__play">
-                <Play />
+            <div className="hero__stage" data-hero>
+              <div className="float-card float-card--avatars" aria-hidden>
+                {teamPhotos.slice(0, 3).map((p, i) =>
+                  p.src ? (
+                    <Image key={i} src={p.src} alt="" width={36} height={36} />
+                  ) : null,
+                )}
+                <em>+ đội ngũ</em>
               </div>
-              <Open>{video.open}</Open>
-            </div>
-            <CtaRow center />
-          </div>
-        </section>
 
-        {/* 4. Three problems */}
-        <section className="section--tight">
-          <div className="container">
-            <div className="panel-cream">
-              <h2 className="h2" data-reveal style={{ maxWidth: 760 }}>
-                {problems.title}
-              </h2>
-              <div className="problems">
-                {problems.items.map((p, i) => {
-                  const Icon = [Magnet, Wave, Scale][i];
-                  return (
-                    <div className="problem" key={p.title} data-reveal>
-                      <div className="problem__label">
-                        <span className="problem__icon">
-                          <Icon />
-                        </span>
-                        {p.title}
-                      </div>
-                      <p className="problem__text">{cap(p.text)}</p>
-                    </div>
-                  );
-                })}
+              <div className="float-card float-card--stat">
+                <strong>{hero.floatStat.value}</strong>
+                <span>{hero.floatStat.label}</span>
               </div>
-              <Open block>{problems.open}</Open>
+
+              <div className="hero__photo">
+                {heroPhoto.src && (
+                  <Image
+                    src={heroPhoto.src}
+                    alt={heroPhoto.alt ?? ""}
+                    width={heroPhoto.width}
+                    height={heroPhoto.height}
+                    priority
+                    sizes="(min-width: 960px) 460px, 90vw"
+                  />
+                )}
+              </div>
+
+              <div className="float-card float-card--chart" aria-hidden>
+                <svg viewBox="0 0 160 64" fill="none">
+                  <path
+                    d="M4 48 C 28 46, 36 28, 56 30 S 92 52, 112 24 S 140 10, 156 14"
+                    stroke="white"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="156" cy="14" r="4" fill="white" />
+                </svg>
+                <span>{hero.floatChartLabel}</span>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 5. The pain in detail */}
-        <section className="section--tight">
-          <div className="container">
-            <div className="panel-ink" data-reveal style={inkPanelStyle()}>
-              <span className="star-badge" aria-hidden>
-                <StarMark size={22} />
-              </span>
-              <h2 className="h2" style={{ color: "#fff", maxWidth: 720, paddingRight: 48 }}>
-                {pain.title}
-              </h2>
-              <p className="pain__body" style={{ color: "var(--on-ink-muted)" }}>
-                {pain.text}
-              </p>
+        {/* Strategy */}
+        <section className="section strategy" id={strategy.id}>
+          <div className="container strategy__grid">
+            <div className="strategy__media" data-reveal>
+              <div className="strategy__photo">
+                {strategyPhoto.src && (
+                  <Image
+                    src={strategyPhoto.src}
+                    alt={strategyPhoto.alt ?? ""}
+                    width={strategyPhoto.width}
+                    height={strategyPhoto.height}
+                    sizes="(min-width: 900px) 420px, 90vw"
+                  />
+                )}
+                <p className="strategy__quote">{strategy.quote}</p>
+              </div>
             </div>
-          </div>
-        </section>
-
-        {/* 6. Solution preview */}
-        <section className="section--tight">
-          <div className="container split">
-            <p className="solution__text" data-reveal>
-              {solution.text}
-            </p>
-            <div data-reveal>
-              <MediaSlot slot="solutionPhoto" />
-            </div>
-          </div>
-        </section>
-
-        {/* 7. Five steps to growth — pinned constellation scroll animation */}
-        <Constellation />
-
-        {/* 8. No template solution */}
-        <section className="section">
-          <div className="container split">
-            <div>
-              <h2 className="h2" data-reveal>
-                <Marked text={noTemplate.title} word="khuôn mẫu" />
-              </h2>
-              <p className="lead" style={{ marginTop: 16 }} data-reveal>
-                {noTemplate.text}
-              </p>
-              <CtaRow />
-            </div>
-            <div data-reveal>
-              <MediaSlot slot="noTemplateArt" fallback={<NoTemplateArt />} />
-            </div>
-          </div>
-        </section>
-
-        {/* 9. Four result areas */}
-        <section className="section--tight">
-          <div className="container">
-            <h2 className="h2 center" data-reveal style={{ maxWidth: 820, marginInline: "auto" }}>
-              <Marked text={resultAreas.title} word="ổn định" />
-            </h2>
-            <div className="grid-4">
-              {resultAreas.items.map((r, i) => {
-                const Icon = [Diamond, Gears, Funnel, Handshake][i];
-                return (
-                  <div className="card" key={r.title} data-reveal>
-                    <div className="card__icon">
-                      <Icon />
-                    </div>
-                    <h3>{r.title}</h3>
-                    <ul className="checks">
-                      {r.points.map((pt) => (
-                        <li key={pt}>
-                          <Check size={20} />
-                          <span>{cap(pt)}</span>
-                        </li>
-                      ))}
-                    </ul>
+            <div className="strategy__copy" data-reveal>
+              <h2 className="h2">{strategy.title}</h2>
+              <p className="lead">{strategy.text}</p>
+              <div className="milestone-stack">
+                {strategy.milestones.map((m) => (
+                  <div className="milestone-chip" key={m.label}>
+                    <strong>{m.value}</strong>
+                    <span>{m.label}</span>
                   </div>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 10. From self-employed to system owner */}
-        <section className="section--tight">
+        {/* Operations — lavender */}
+        <section className="section operations">
+          {opsBg.src && (
+            <Image className="operations__bg" src={opsBg.src} alt="" fill sizes="100vw" />
+          )}
           <div className="container">
-            <div className="panel-ink split" data-reveal style={inkPanelStyle()}>
-              <span className="star-badge" aria-hidden>
-                <StarMark size={22} />
-              </span>
-              <MediaSlot slot="systemOwnerPhoto" />
-              <div className="on-ink">
-                <h2 className="h2">{systemOwner.title}</h2>
-                <p style={{ marginTop: 16, fontSize: 17 }}>{systemOwner.text}</p>
-                <div className="cta-row">
-                  <Cta />
+            <div className="operations__intro" data-reveal>
+              <h2 className="h2">{operations.title}</h2>
+              <p className="lead" style={{ marginTop: 14 }}>
+                {operations.text}
+              </p>
+            </div>
+            <div className="ops-grid">
+              <div className="ops-card ops-card--photo" data-reveal>
+                {opsPhoto.src && (
+                  <Image
+                    src={opsPhoto.src}
+                    alt={opsPhoto.alt ?? ""}
+                    width={opsPhoto.width}
+                    height={opsPhoto.height}
+                    sizes="(min-width: 820px) 55vw, 100vw"
+                  />
+                )}
+              </div>
+              <div className="ops-card ops-card--stack" data-reveal>
+                <div
+                  className="progress-card"
+                  data-progress
+                  style={{ ["--progress" as string]: `${operations.progressValue}%` }}
+                >
+                  <div className="progress-card__label">
+                    <span>{operations.progressLabel}</span>
+                    <span>{operations.progressValue}%</span>
+                  </div>
+                  <div className="progress-card__track">
+                    <div className="progress-card__fill" />
+                  </div>
                 </div>
+                {operations.cards.map((c) => (
+                  <div className="ops-mini" key={c.title}>
+                    <h3 className="h3">{c.title}</h3>
+                    <p>{c.text}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* 11. What clients get */}
-        <section className="section">
+        {/* Process */}
+        <section className="section process" id={process.id}>
           <div className="container">
-            <h2 className="h2 center" data-reveal style={{ maxWidth: 760, marginInline: "auto" }}>
-              <Marked text={clientGets.title} word="Stella" />
-            </h2>
-            <div className="center" style={{ marginTop: 14 }}>
-              <Open>{clientGets.open}</Open>
+            <div className="process__head" data-reveal>
+              <h2 className="h2">{process.title}</h2>
+              <p className="lead" style={{ marginTop: 14 }}>
+                {process.text}
+              </p>
             </div>
-            <div className="grid-3">
-              {clientGets.items.map((c, i) => {
-                const Icon = [Search, Chat, Calendar, Script, Funnel, Target][i];
-                return (
-                  <div className="card" key={c.title} data-reveal>
-                    <div className="card__icon">
-                      <Icon />
-                    </div>
-                    <h3>{c.title}</h3>
-                    <p>{cap(c.text)}</p>
-                  </div>
-                );
-              })}
+            <div className="process__stage">
+              {process.steps.map((s, i) => (
+                <div className={`step-float step-float--${i + 1}`} key={s.num} data-reveal>
+                  <div className="step-float__num">{s.num}</div>
+                  <h3 className="h3">{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              ))}
+              <div className="process__photo" data-reveal>
+                {processPhoto.src && (
+                  <Image
+                    src={processPhoto.src}
+                    alt={processPhoto.alt ?? ""}
+                    width={processPhoto.width}
+                    height={processPhoto.height}
+                    sizes="(min-width: 960px) 40vw, 100vw"
+                  />
+                )}
+              </div>
             </div>
-            <CtaRow center />
           </div>
         </section>
 
-        {/* 12. Comparison */}
-        <section className="section--tight">
+        {/* Team */}
+        <section className="section team" id={team.id}>
           <div className="container">
-            <h2 className="h2" data-reveal>
-              <Marked text={comparison.title} word="cần gì" />
-            </h2>
-            <div className="compare">
-              {comparison.columns.map((col, ci) => {
-                const stella = ci === 2;
+            <div className="team__head" data-reveal>
+              <h2 className="h2">{team.title}</h2>
+              <p className="lead" style={{ marginTop: 14 }}>
+                {team.text}
+              </p>
+            </div>
+            <div className="team-grid">
+              {team.members.map((m, i) => {
+                const photo = teamPhotos[i];
                 return (
-                  <div className={stella ? "compare__col compare__col--stella" : "compare__col"} key={col} data-reveal>
-                    <div className="compare__head">
-                      <span className="badge">{stella ? <StarMark size={20} /> : ci === 0 ? <Users size={20} /> : <Funnel size={20} />}</span>
-                      {col}
+                  <article className="team-card" key={m.name} data-reveal>
+                    <div className="team-card__photo">
+                      {photo?.src && (
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt ?? m.name}
+                          width={photo.width}
+                          height={photo.height}
+                          sizes="(min-width: 900px) 25vw, 45vw"
+                        />
+                      )}
                     </div>
-                    <ul className="compare__list">
-                      {comparison.rows.map((row) => (
-                        <li key={row[ci]}>
-                          {stella ? <Check size={20} /> : <Cross size={20} />}
-                          <span>{row[ci]}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    {stella && (
-                      <div className="cta-row" style={{ marginTop: 24 }}>
-                        <Cta small />
+                    <div>
+                      <h3>{m.name}</h3>
+                      <p>{m.role}</p>
+                      {m.open && <Open>{m.open}</Open>}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Testimonials */}
+        <section className="section testimonials">
+          <div className="container">
+            <div className="testimonials__head" data-reveal>
+              <h2 className="h2">{testimonials.title}</h2>
+            </div>
+            <div className="t-track" data-reveal>
+              {testimonials.items.map((t, i) => (
+                <blockquote
+                  key={t.name}
+                  className={i === 1 ? "t-card t-card--active" : "t-card"}
+                >
+                  <p className="t-card__quote">{t.quote}</p>
+                  <footer className="t-card__meta">
+                    <strong>{t.name}</strong>
+                    <span>{t.role}</span>
+                    {t.open && (
+                      <div style={{ marginTop: 10 }}>
+                        <Open>{t.open}</Open>
                       </div>
                     )}
-                  </div>
-                );
-              })}
+                  </footer>
+                </blockquote>
+              ))}
             </div>
-            <Open block>{comparison.open}</Open>
           </div>
         </section>
 
-        {/* 13. Who it is for */}
-        <section className="section" id="doi-tuong">
+        {/* Problems (kept from Stella content) */}
+        <section className="section--tight problems">
+          <div className="container">
+            <h2 className="h2" data-reveal style={{ maxWidth: 720 }}>
+              {problems.title}
+            </h2>
+            <div className="problem-list">
+              {problems.items.map((p) => (
+                <div className="problem-item" key={p.title} data-reveal>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* What clients get */}
+        <section className="section gets">
+          <div className="container">
+            <h2 className="h2 center" data-reveal style={{ maxWidth: 720, marginInline: "auto" }}>
+              {clientGets.title}
+            </h2>
+            <div className="gets-grid">
+              {clientGets.items.map((c) => (
+                <div className="get-card" key={c.title} data-reveal>
+                  <h3 className="h3">{c.title}</h3>
+                  <p>{c.text}</p>
+                </div>
+              ))}
+            </div>
+            <div className="cta-row center" data-reveal>
+              <Cta />
+            </div>
+          </div>
+        </section>
+
+        {/* Who for */}
+        <section className="section--tight fit-section" id="doi-tuong">
           <div className="container">
             <h2 className="h2" data-reveal>
-              <Marked text={whoFor.title} word="không" />
+              {whoFor.title}
             </h2>
             <div className="fit">
               <div className="fit__box fit__box--yes" data-reveal>
-                <span className="fit__icon">
-                  <Check size={20} />
+                <span className="fit__icon" aria-hidden>
+                  ✓
                 </span>
                 <p>{whoFor.fit}</p>
               </div>
               <div className="fit__box fit__box--no" data-reveal>
-                <span className="fit__icon">
-                  <Cross size={20} />
+                <span className="fit__icon" aria-hidden>
+                  ×
                 </span>
                 <p>{whoFor.notFit}</p>
               </div>
@@ -346,115 +365,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 14. Case studies — hidden at launch */}
-
-        {/* 15. Value statement */}
-        <section className="section--tight">
-          <div className="container">
-            <h2 className="h2 center" data-reveal style={{ maxWidth: 900, marginInline: "auto" }}>
-              <Marked text={value.title} word="chốt khách dễ hơn" />
-            </h2>
-            <div className="panel-ink split" style={{ marginTop: 40, ...inkPanelStyle() }} data-reveal>
-              <MediaSlot slot="valuePhoto" />
-              <div className="on-ink">
-                <h3 className="h3">
-                  {value.sub} <Open>{value.subOpen}</Open>
-                </h3>
-                <div className="stats">
-                  {value.stats.map((s) => (
-                    <div className="stat" key={s.label}>
-                      <div className="stat__value">
-                        {s.prefix && <small>{s.prefix}</small>}
-                        <span data-count={s.value}>{s.value}</span>
-                        {s.suffix && <small>{s.suffix}</small>}
-                      </div>
-                      <div className="stat__label">{s.label}</div>
-                    </div>
-                  ))}
-                </div>
-                <p className="value__extra">
-                  <StarMark size={18} style={{ color: "var(--gold)" }} /> {value.extra}
-                </p>
-                <p className="value__note">
-                  {value.note} <Open>{value.noteOpen}</Open>. {value.disclaimer}
-                </p>
-                <div className="cta-row">
-                  <Cta />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 16. Four-step client path */}
-        <section className="section">
-          <div className="container">
-            <h2 className="h2 center" data-reveal>
-              <Marked text={clientPath.title} word="Stella" />
-            </h2>
-            <div className="path">
-              {clientPath.items.map((c, i) => (
-                <div className="path__item" key={c.title} data-reveal>
-                  <div className="path__num" aria-hidden>
-                    {String(i + 1).padStart(2, "0")}
-                  </div>
-                  <div>
-                    <h3>{c.title}</h3>
-                    <p>{cap(c.text)}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 17. Testimonials — hidden at launch */}
-
-        {/* 18. About us */}
-        <section className="section--tight">
-          <div className="container split">
-            <div>
-              <h2 className="h2" data-reveal>
-                {about.title}
-              </h2>
-              <p className="lead" style={{ marginTop: 16 }} data-reveal>
-                {about.text}
-              </p>
-              <CtaRow />
-            </div>
-            <div data-reveal>
-              <MediaSlot slot="teamPhoto" />
-            </div>
-          </div>
-        </section>
-
-        {/* 19. Timeline */}
-        <section className="section">
-          <div className="container">
-            <h2 className="h2 center" data-reveal>
-              {timeline.title}
-            </h2>
-            <div className="timeline">
-              <svg className="timeline__road" viewBox="0 0 1100 380" preserveAspectRatio="none" aria-hidden>
-                <path d="M20 340 C 220 340, 260 120, 470 130 S 760 300, 900 200 S 1040 90, 1090 60" fill="none" stroke="#F0E2CB" strokeWidth="26" strokeLinecap="round" />
-                <path className="road-line" d="M20 340 C 220 340, 260 120, 470 130 S 760 300, 900 200 S 1040 90, 1090 60" fill="none" stroke="#F2B04B" strokeWidth="4" strokeLinecap="round" pathLength={1} strokeDasharray="1" />
-              </svg>
-              <div className="timeline__items">
-                {timeline.items.map((t) => (
-                  <div className="milestone" key={t} data-reveal>
-                    <span className="milestone__year">20__</span>
-                    <div>
-                      <Open>{t}</Open>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 20. FAQ */}
-        <section className="section--tight" id="cau-hoi">
+        {/* FAQ */}
+        <section className="section--tight faq-section" id="cau-hoi">
           <div className="container">
             <h2 className="h2 center" data-reveal>
               {faq.title}
@@ -484,41 +396,48 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 21. Closing call */}
-        <section className="section--tight">
-          <div className="container">
-            <div className="panel-ink split" data-reveal style={inkPanelStyle()}>
-              <span className="star-badge" aria-hidden>
-                <StarMark size={22} />
-              </span>
-              <MediaSlot slot="closingPhoto" />
-              <div className="on-ink">
-                <h2 className="h2">{closing.title}</h2>
-                <p style={{ marginTop: 16, fontSize: 17 }}>{closing.text}</p>
-                <div className="cta-row">
-                  <Cta />
-                </div>
-              </div>
+        {/* Closing */}
+        <section className="closing">
+          <div className="container" data-reveal>
+            <h2 className="h2">{closing.title}</h2>
+            <p className="lead">{closing.text}</p>
+            <div className="cta-row center">
+              <Cta label={closing.cta} />
             </div>
           </div>
         </section>
       </main>
 
-      {/* 22. Footer */}
       <footer className="footer">
         <div className="container">
+          <div className="footer__brand">
+            <div className="footer__mark" aria-hidden>
+              {brandMark.src && (
+                <Image src={brandMark.src} alt="" width={96} height={96} />
+              )}
+            </div>
+            <div className="footer__word">Stella</div>
+          </div>
           <div className="footer__top">
-            <div style={{ display: "grid", gap: 14, justifyItems: "start" }}>
-              <Logo />
-              <span className="fb-link">
-                <Facebook /> Facebook <Open>{footer.facebookOpen}</Open>
-              </span>
+            <div>
+              <Logo light />
+              <div className="footer__social" aria-label="Mạng xã hội">
+                {footer.social.map((s) => (
+                  <a key={s} href="#" aria-disabled="true">
+                    {s}
+                  </a>
+                ))}
+              </div>
+              <p style={{ marginTop: 14 }}>
+                Facebook <Open>{footer.facebookOpen}</Open>
+              </p>
             </div>
             <div className="footer__notes">
               <p>{footer.disclaimer}</p>
               <p>{footer.businessOnly}</p>
               <p>
-                {footer.project} {footer.ownerOpen}: <Open>owner</Open> Liên hệ: <Open>{footer.contactOpen}</Open>
+                {footer.project} {footer.ownerOpen}: <Open>owner</Open> Liên hệ:{" "}
+                <Open>{footer.contactOpen}</Open>
               </p>
               <Open>{footer.legalOpen}</Open>
             </div>
@@ -536,7 +455,6 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* 23. Cookie banner (UI only, no tracking loaded) */}
       <CookieBanner />
     </>
   );
