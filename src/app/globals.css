@@ -194,8 +194,9 @@ button { font: inherit; }
   color: var(--white);
   margin-bottom: 18px;
 }
-.hero__title { color: var(--white); max-width: 14ch; }
-.hero__sub { margin-top: 18px; color: var(--on-dark-muted); max-width: 36ch; }
+.hero__title { color: var(--white); max-width: 22ch; }
+.hero__sub { margin-top: 18px; color: var(--on-dark-muted); max-width: 42ch; }
+.hero__supporting { margin-top: 10px; color: var(--on-dark-muted); max-width: 42ch; }
 .hero__pilot { margin-top: 18px; font-size: 14px; color: var(--on-dark-muted); display: flex; gap: 10px; align-items: center; }
 .hero__pilot::before {
   content: ""; width: 8px; height: 8px; border-radius: 50%;
