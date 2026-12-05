@@ -1,26 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  clientGets,
-  closing,
-  faq,
-  footer,
-  header,
-  hero,
-  operations,
-  problems,
-  process,
-  strategy,
-  team,
-  testimonials,
-  whoFor,
-} from "@/content/site";
 import { getAsset } from "@/content/assets";
+import { getCopy } from "@/lib/locale";
+import { LangSwitch } from "@/components/LangSwitch";
 import { PageEffects } from "@/components/PageEffects";
 import { Cta, Logo, Open } from "@/components/ui";
 import { Plus } from "@/components/Icons";
 
-export default function Home() {
+export default async function Home() {
+  const { lang, t } = await getCopy();
+  const { clientGets, closing, faq, footer, header, hero, operations, problems, process, strategy, team, testimonials, whoFor, ui } = t;
   const heroPhoto = getAsset("heroPhoto");
   const heroBg = getAsset("heroBg");
   const strategyPhoto = getAsset("strategyPhoto");
@@ -36,8 +25,9 @@ export default function Home() {
 
       <header className="header">
         <div className="container header__inner">
-          <Logo />
-          <nav className="header__nav" aria-label="Chính">
+          <Logo label={ui.logoAria} />
+          <nav className="header__nav" aria-label={ui.navLabel}>
+            <LangSwitch lang={lang} label={ui.langLabel} />
             {header.nav.map((n) =>
               n.href.startsWith("/") ? (
                 <Cta key={n.label} small label={n.label} />
@@ -86,7 +76,7 @@ export default function Home() {
                     <Image key={i} src={p.src} alt="" width={36} height={36} />
                   ) : null,
                 )}
-                <em>+ đội ngũ</em>
+                <em>{ui.teamMore}</em>
               </div>
 
               <div className="float-card float-card--stat">
@@ -333,7 +323,7 @@ export default function Home() {
               ))}
             </div>
             <div className="cta-row center" data-reveal>
-              <Cta />
+              <Cta label={t.cta} />
             </div>
           </div>
         </section>
@@ -385,7 +375,7 @@ export default function Home() {
                   <div className="faq__answer">
                     {f.link ? (
                       <>
-                        Xem danh sách ở phần <a href={f.link}>“Stella không dành cho tất cả mọi người”</a>.
+                        {ui.faqSee} <a href={f.link}>“{whoFor.title}”</a>.
                       </>
                     ) : (
                       f.a
@@ -422,8 +412,8 @@ export default function Home() {
           </div>
           <div className="footer__top">
             <div>
-              <Logo light />
-              <div className="footer__social" aria-label="Mạng xã hội">
+              <Logo light label={ui.logoAria} />
+              <div className="footer__social" aria-label={ui.socialLabel}>
                 {footer.social.map((s) => (
                   <a key={s} href="#" aria-disabled="true">
                     {s}
@@ -438,7 +428,7 @@ export default function Home() {
               <p>{footer.disclaimer}</p>
               <p>{footer.businessOnly}</p>
               <p>
-                {footer.project} {footer.ownerOpen}: <Open>owner</Open> Liên hệ:{" "}
+                {footer.project} {footer.ownerOpen}: <Open>owner</Open> {ui.contact}{" "}
                 <Open>{footer.contactOpen}</Open>
               </p>
               <Open>{footer.legalOpen}</Open>
@@ -446,7 +436,7 @@ export default function Home() {
           </div>
           <div className="footer__bottom">
             <span>© Stella</span>
-            <nav className="footer__links" aria-label="Pháp lý">
+            <nav className="footer__links" aria-label={ui.legalLabel}>
               {footer.links.map((l) => (
                 <a key={l} href="#" aria-disabled="true">
                   {l}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { form } from "@/content/site";
+import type { SiteCopy } from "@/content/site";
 import { Check } from "./Icons";
 import { Open } from "./ui";
 
@@ -29,15 +29,7 @@ const EMPTY: Values = {
   consentMarketing: false, // must start unticked
 };
 
-const MSG = {
-  required: "Vui lòng điền mục này.",
-  choose: "Vui lòng chọn một mục.",
-  email: "Email chưa đúng định dạng.",
-  phone: "Số điện thoại chưa đúng định dạng.",
-  consent: "Bạn cần đồng ý để chúng tôi có thể liên hệ.",
-};
-
-function validate(v: Values) {
+function validate(v: Values, MSG: SiteCopy["form"]["errors"]) {
   const e: Partial<Record<keyof Values, string>> = {};
   if (!v.name.trim()) e.name = MSG.required;
   if (!v.service.trim()) e.service = MSG.required;
@@ -56,7 +48,8 @@ function validate(v: Values) {
  * Local preview: this form does NOT send or store anything.
  * No fetch, no server action, no storage. Supabase gets wired in later, after the legal items are settled.
  */
-export function ConsultForm() {
+export function ConsultForm({ form }: { form: SiteCopy["form"] }) {
+  const MSG = form.errors;
   const [v, setV] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [sent, setSent] = useState(false);
@@ -68,7 +61,7 @@ export function ConsultForm() {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const found = validate(v);
+    const found = validate(v, MSG);
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) {
@@ -142,13 +135,13 @@ export function ConsultForm() {
 
   return (
     <form noValidate onSubmit={onSubmit}>
-      {text("name", "1. Họ và tên", "text", "name")}
-      {text("service", "2. Dịch vụ bạn cung cấp", "text", undefined, "ví dụ: dạy ngoại ngữ, coaching nghề nghiệp")}
-      {chips("revenue", "3. Doanh thu thuần hiện tại mỗi tháng", form.revenue)}
-      {chips("staff", "4. Số nhân viên", form.staff)}
-      {text("email", "5. Email", "email", "email")}
-      {text("phone", "6. Số điện thoại/Zalo", "tel", "tel")}
-      {chips("time", "7. Thời gian tiện liên hệ", form.times)}
+      {text("name", form.fields.name, "text", "name")}
+      {text("service", form.fields.service, "text", undefined, form.fields.servicePlaceholder)}
+      {chips("revenue", form.fields.revenue, form.revenue)}
+      {chips("staff", form.fields.staff, form.staff)}
+      {text("email", form.fields.email, "email", "email")}
+      {text("phone", form.fields.phone, "tel", "tel")}
+      {chips("time", form.fields.time, form.times)}
 
       <div className={errors.consentRequired ? "field field--invalid" : "field"}>
         <label className="consent">
@@ -160,7 +153,7 @@ export function ConsultForm() {
             aria-describedby={errors.consentRequired ? "e-consentRequired" : undefined}
           />
           <span>
-            {form.consentRequired} <Open>link to the privacy policy</Open>
+            {form.consentRequired} <Open>{form.consentPrivacyOpen}</Open>
           </span>
         </label>
         {errors.consentRequired && (
@@ -182,7 +175,7 @@ export function ConsultForm() {
       </button>
 
       <p className="form-note">
-        Bản xem thử nội bộ: biểu mẫu này chưa gửi và chưa lưu bất kỳ dữ liệu nào.
+        {form.note}
       </p>
     </form>
   );
